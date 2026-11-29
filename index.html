@@ -864,7 +864,7 @@
           </div>
           <div class="card-body">
             <div class="info-callout">
-              <strong>1 único armário</strong> fatiado na diagonal ao meio: a <strong>parte superior</strong> (referência da foto) repousa inclinada em um canto, e a <strong>parte inferior</strong> (base) completa o corte no canto oposto.
+              <strong>1 único armário</strong> cortado na diagonal: a <strong>parte superior</strong> (referência da foto) repousa inclinada em um canto, e a <strong>parte inferior</strong> — bem menor — fica <strong>de ponta-cabeça</strong> no canto oposto, como se estivesse enterrada no chão.
             </div>
 
             <div class="field">
@@ -1049,11 +1049,11 @@
     const WARDROBE = {
       W: 1.15,
       D: 0.62,
-      H: 2.25,
+      H: 1.62,
       wallT: 0.036,
       backT: 0.024,
       doorT: 0.028,
-      baseH: 0.09
+      baseH: 0.08
     };
 
     const state = {
@@ -1077,24 +1077,25 @@
     };
 
     function getCutParams() {
-      const { W, H } = WARDROBE;
+      const { W, H, baseH } = WARDROBE;
       const rad = (state.cutAngleDeg * Math.PI) / 180;
-      const midY = H * 0.52; // 1.17m
       const delta = (W / 2) * Math.tan(rad);
+      // Corte baixo: apenas uma pequena parte inferior foi separada
+      const midY = Math.max(0.46, delta + baseH + 0.05);
       const yL = midY + delta; // altura do corte no lado esquerdo (-W/2)
       const yR = midY - delta; // altura do corte no lado direito (+W/2)
 
-      // Transformação quando a Parte Superior repousa apoiada no corte diagonal
+      // Transformação da Parte Superior apoiada no corte diagonal
       const rotZ = Math.atan2(yL - yR, W);
-      const rotPt = (x, y) => ({
-        x: x * Math.cos(rotZ) - y * Math.sin(rotZ),
-        y: x * Math.sin(rotZ) + y * Math.cos(rotZ)
+      const rotPt = (x, y, a) => ({
+        x: x * Math.cos(a) - y * Math.sin(a),
+        y: x * Math.sin(a) + y * Math.cos(a)
       });
 
-      const pT = rotPt(+W / 2, H);
-      const pL = rotPt(-W / 2, H);
-      const pB = rotPt(-W / 2, yL);
-      const pR = rotPt(+W / 2, yR);
+      const pT = rotPt(+W / 2, H, rotZ);
+      const pL = rotPt(-W / 2, H, rotZ);
+      const pB = rotPt(-W / 2, yL, rotZ);
+      const pR = rotPt(+W / 2, yR, rotZ);
 
       const minX = Math.min(pT.x, pL.x, pB.x, pR.x);
       const maxX = Math.max(pT.x, pL.x, pB.x, pR.x);
@@ -1102,14 +1103,35 @@
       const cutFloorY = pB.y;
       const yShift = -cutFloorY + 0.022;
 
+      // Transformação da Parte Inferior de ponta-cabeça, enterrada/apoiada no corte diagonal
+      const lowRotZ = rotZ + Math.PI;
+      const qBL = rotPt(-W / 2, 0, lowRotZ);
+      const qBR = rotPt(+W / 2, 0, lowRotZ);
+      const qCL = rotPt(-W / 2, yL, lowRotZ);
+      const qCR = rotPt(+W / 2, yR, lowRotZ);
+
+      const lowMinX = Math.min(qBL.x, qBR.x, qCL.x, qCR.x);
+      const lowMaxX = Math.max(qBL.x, qBR.x, qCL.x, qCR.x);
+      const lowXShift = -(lowMinX + lowMaxX) / 2;
+      const lowCutFloorY = qCL.y;
+      const lowYShift = -lowCutFloorY + 0.018;
+
       return {
         rad, yL, yR, rotZ, xShift, yShift,
         tiltedSpanX: maxX - minX,
         proj: {
-          xL: pL.x + xShift, yL_h: pL.y + yShift,
-          xT: pT.x + xShift, yT_h: pT.y + yShift,
+          xL: pL.x + xShift,
+          xT: pT.x + xShift,
           xB: pB.x + xShift,
           xR: pR.x + xShift
+        },
+        lowRotZ, lowXShift, lowYShift,
+        lowSpanX: lowMaxX - lowMinX,
+        lowProj: {
+          xCR: qCR.x + lowXShift,
+          xBR: qBR.x + lowXShift,
+          xBL: qBL.x + lowXShift,
+          xCL: qCL.x + lowXShift
         }
       };
     }
@@ -1164,7 +1186,7 @@
         x: lowerPos.x,
         z: lowerPos.z,
         ry: lowerPos.ry,
-        footprintW: WARDROBE.W,
+        footprintW: cut.lowSpanX,
         footprintD: WARDROBE.D
       };
 
@@ -1185,7 +1207,7 @@
       let attempts = 0;
 
       const clearUpper = Math.max(1.45, upperHalf.footprintW * 0.65 + 0.5);
-      const clearLower = Math.max(1.45, lowerHalf.footprintW * 0.65 + 0.5);
+      const clearLower = Math.max(1.25, lowerHalf.footprintW * 0.65 + 0.45);
 
       while (chairs.length < state.chairCount && attempts < 3000) {
         attempts++;
@@ -1386,13 +1408,13 @@
         ctx.restore();
       }
 
-      // Gosma da Barata
+      // Gosma da Barata (levemente amarelada)
       {
         const gx = toPxX(goo.x), gy = toPxY(goo.z), gr = goo.radius * pxPerMeter;
         ctx.save();
         ctx.translate(gx, gy);
-        ctx.fillStyle = '#f3efe0';
-        ctx.strokeStyle = '#9e8f6e';
+        ctx.fillStyle = '#f3e7a4';
+        ctx.strokeStyle = '#a38d43';
         ctx.lineWidth = 2.2;
         ctx.beginPath();
         for (let i = 0; i <= 120; i++) {
@@ -1453,7 +1475,7 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Linha da frente das portas (+Z) e fecho duplo central
+          // Fecho duplo central na frente (+Z)
           const midDoorX = (xT + xR) * 0.45;
           ctx.fillStyle = '#3b2410';
           ctx.fillRect(midDoorX - 5, wd / 2 - 5, 10, 7);
@@ -1483,40 +1505,52 @@
         ctx.restore();
       }
 
-      // ARMÁRIO ÚNICO — PARTE INFERIOR (Base em pé, corte diagonal no topo)
+      // ARMÁRIO ÚNICO — PARTE INFERIOR (Menor, de ponta-cabeça, enterrada no corte diagonal)
       {
         const wx = toPxX(lowerHalf.x), wy = toPxY(lowerHalf.z);
-        const ww = WARDROBE.W * pxPerMeter, wd = WARDROBE.D * pxPerMeter;
+        const wd = WARDROBE.D * pxPerMeter;
         ctx.save();
         ctx.translate(wx, wy);
         ctx.rotate(-lowerHalf.ry);
 
-        // Interior aberto pelo corte diagonal
-        ctx.fillStyle = '#6f4521';
+        const xCR = cut.lowProj.xCR * pxPerMeter;
+        const xBR = cut.lowProj.xBR * pxPerMeter;
+        const xBL = cut.lowProj.xBL * pxPerMeter;
+        const xCL = cut.lowProj.xCL * pxPerMeter;
+
+        // Sombra de projeção da peça menor enterrada
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+        ctx.fillRect(xBR + 3, -wd / 2 + 3, xCL - xBR, wd);
+
+        // Corpo principal (portas inclinadas para o corte no piso)
+        ctx.fillStyle = '#c78849';
         ctx.strokeStyle = '#3b2410';
-        ctx.lineWidth = 2.4;
-        ctx.fillRect(-ww / 2, -wd / 2, ww, wd);
-        ctx.strokeRect(-ww / 2, -wd / 2, ww, wd);
+        ctx.lineWidth = 2.2;
+        ctx.fillRect(xBR, -wd / 2, xCL - xBR, wd);
+        ctx.strokeRect(xBR, -wd / 2, xCL - xBR, wd);
 
-        // Prateleira interna exposta
-        ctx.fillStyle = '#c88d4b';
-        ctx.fillRect(-ww / 2 + 4, -wd / 2 + 4, ww * 0.58, wd - 8);
+        // Face da base virada para cima (entre xBR e xBL)
+        ctx.fillStyle = '#a46831';
+        ctx.fillRect(xBR, -wd / 2, xBL - xBR, wd);
+        ctx.strokeRect(xBR, -wd / 2, xBL - xBR, wd);
 
-        // Espessura das paredes cortadas na diagonal
-        ctx.strokeStyle = '#e7c69c';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(-ww / 2 + 2, -wd / 2 + 2, ww - 4, wd - 4);
-
-        // Seta indicando inclinação do corte (alto esquerda -> baixo direita)
+        // Linha tracejada da ponta do corte no piso (xCR)
         ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        ctx.moveTo(-ww * 0.25, 0);
-        ctx.lineTo(ww * 0.28, 0);
-        ctx.lineTo(ww * 0.16, -6);
-        ctx.moveTo(ww * 0.28, 0);
-        ctx.lineTo(ww * 0.16, 6);
+        ctx.moveTo(xCR, -wd / 2 + 2);
+        ctx.lineTo(xCR, wd / 2 - 2);
         ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Esferas nos cantos frontais
+        for (const sx of [xCR, xBR, xBL, xCL]) {
+          ctx.fillStyle = '#7a4218';
+          ctx.beginPath();
+          ctx.arc(sx, wd / 2, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.restore();
       }
@@ -1585,7 +1619,7 @@
         };
         drawTag(toPxX(door.x) + 74, toPxY(door.z) + 28, 'PORTA DE ACESSO');
         drawTag(toPxX(upperHalf.x), toPxY(upperHalf.z) + 58, 'ARMÁRIO — PARTE SUP. (CORTE)', 'rgba(138, 84, 34, 0.92)');
-        drawTag(toPxX(lowerHalf.x), toPxY(lowerHalf.z) + 52, 'ARMÁRIO — PARTE INF. (BASE)', 'rgba(84, 52, 24, 0.92)');
+        drawTag(toPxX(lowerHalf.x), toPxY(lowerHalf.z) + 52, 'ARMÁRIO — PARTE INF. (INVERTIDA)', 'rgba(84, 52, 24, 0.92)');
         drawTag(toPxX(goo.x) - 14, toPxY(goo.z) - goo.radius * pxPerMeter - 14, 'GOSMA DA BARATA');
       }
 
@@ -1626,7 +1660,7 @@
       ctx.beginPath(); ctx.arc(col2X + 12, legY + 93, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#222'; ctx.fillText(`Cadeiras do público em cena (${state.chairs.length} un.)`, col2X + 34, legY + 98);
 
-      ctx.fillStyle = '#f3efe0'; ctx.strokeStyle = '#9e8f6e';
+      ctx.fillStyle = '#f3e7a4'; ctx.strokeStyle = '#a38d43';
       ctx.beginPath(); ctx.ellipse(col2X + 12, legY + 125, 11, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#222'; ctx.fillText('Gosma da Barata (Canto Inferior Direito)', col2X + 34, legY + 129);
 
@@ -1811,7 +1845,7 @@
 
         const spotW2 = new THREE.SpotLight(0xffdfb8, 1.25, 12, Math.PI / 4, 0.55, 1.2);
         spotW2.position.set(lowerHalf.x * 0.65, Ht - 0.3, lowerHalf.z * 0.65);
-        spotW2.target.position.set(lowerHalf.x, 0.6, lowerHalf.z);
+        spotW2.target.position.set(lowerHalf.x, 0.35, lowerHalf.z);
         lightsGroup.add(spotW2, spotW2.target);
 
         const doorGlow = new THREE.PointLight(0xffffff, 0.9, 9);
@@ -1957,7 +1991,6 @@
         -D / 2,
         woodMat
       ));
-      // Borda cortada do painel traseiro
       const backCut = createDiagonalCutEdge(xL, xR, -D / 2, backT + 0.002, cut, 0.014, cutMat, isUpper);
       if (backCut) inner.add(backCut);
 
@@ -2001,7 +2034,6 @@
       buildDoorLeaf(dLeftA, dLeftB);
       buildDoorLeaf(dRightA, dRightB);
 
-      // Borda cortada das portas
       const doorCut = createDiagonalCutEdge(xL + wallT, xR - wallT, zDoor, doorT + 0.002, cut, 0.014, cutMat, isUpper);
       if (doorCut) inner.add(doorCut);
 
@@ -2010,7 +2042,6 @@
       const zMold = D / 2 - 0.004;
       const moldW = 0.044;
 
-      // Moldura lateral esquerda e direita
       inner.add(createXYExtrude(
         [[xL, isUpper ? yCutAt(xL, cut) : baseH], [xL + moldW, isUpper ? yCutAt(xL + moldW, cut) : baseH], [xL + moldW, isUpper ? H - wallT : yCutAt(xL + moldW, cut)], [xL, isUpper ? H - wallT : yCutAt(xL, cut)]],
         moldD, zMold, trimMat
@@ -2020,7 +2051,7 @@
         moldD, zMold, trimMat
       ));
 
-      // Moldura diagonal ao longo do corte na frente (destaque marcante da referência)
+      // Moldura diagonal ao longo do corte na frente
       const diagMold = createDiagonalCutEdge(xL, xR, zMold, moldD, cut, 0.038, trimMat, isUpper);
       if (diagMold) inner.add(diagMold);
 
@@ -2044,13 +2075,12 @@
         cornice.castShadow = true; cornice.receiveShadow = true;
         inner.add(cornice);
 
-        // Barra moldurada superior na frente
         inner.add(createXYExtrude(
           [[xL, H - wallT - 0.036], [xR, H - wallT - 0.036], [xR, H - wallT], [xL, H - wallT]],
           moldD, zMold, trimMat
         ));
 
-        // Faixa horizontal/transversal intermediária + FECHO DUPLO CENTRAL (da foto)
+        // Faixa intermediária + FECHO DUPLO CENTRAL (da foto)
         const yMidCenter = yCutAt(0, cut) + (H - yCutAt(0, cut)) * 0.40;
         const tMidCut = ((yMidCenter - 0.014) - cut.yL) / (cut.yR - cut.yL);
         const xRailStart = Math.max(xL + 0.04, xL + tMidCut * W + 0.02);
@@ -2061,7 +2091,6 @@
           ));
         }
 
-        // Fecho duplo esculpido no centro das portas
         const latchGrp = new THREE.Group();
         latchGrp.position.set(0, yMidCenter, zMold + moldD + 0.014);
         const pLeft = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.11, 0.036), trimMat);
@@ -2073,7 +2102,7 @@
         latchGrp.add(pLeft, pRight, pin);
         inner.add(latchGrp);
 
-        // 4 Esferas nos cantos frontais (T, L, B, R da referência!)
+        // 4 Esferas nos cantos frontais
         const sphGeo = new THREE.SphereGeometry(0.034, 14, 12);
         const cornerPts = [
           [xL + 0.012, H - wallT * 0.4, zMold + moldD * 0.6],
@@ -2088,30 +2117,34 @@
           inner.add(sph);
         }
 
-        // Prateleira interna & cabideiro (caso visto por ângulo baixo)
         if (H - 0.42 > cut.yL + 0.05) {
           const sh = new THREE.Mesh(new THREE.BoxGeometry(W - wallT * 2, 0.026, D - backT - doorT - 0.02), darkInnerMat);
           sh.position.set(0, H - 0.36, -0.01);
           inner.add(sh);
         }
       } else {
-        // 5B. PARTE INFERIOR: BASE, PRATELEIRAS CORTADAS NA DIAGONAL E MOLDURA
-        const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(W + 0.04, baseH, D + 0.03), trimMat);
-        baseMesh.position.set(0, baseH / 2, 0.005);
+        // 5B. PARTE INFERIOR (Menor, com base em relevo, molduras e esferas nos cantos)
+        const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(W + 0.05, baseH, D + 0.04), trimMat);
+        baseMesh.position.set(0, baseH / 2, 0.01);
         baseMesh.castShadow = true; baseMesh.receiveShadow = true;
         inner.add(baseMesh);
 
-        // Moldura inferior na frente
+        // Degrau de rodapé sutil para reforçar o aspecto de ponta-cabeça
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(W + 0.09, 0.038, D + 0.07), trimMat);
+        plinth.position.set(0, 0.019, 0.018);
+        plinth.castShadow = true; plinth.receiveShadow = true;
+        inner.add(plinth);
+
         inner.add(createXYExtrude(
-          [[xL, baseH], [xR, baseH], [xR, baseH + 0.038], [xL, baseH + 0.038]],
+          [[xL, baseH], [xR, baseH], [xR, baseH + 0.036], [xL, baseH + 0.036]],
           moldD, zMold, trimMat
         ));
 
-        // 4 Esferas nos cantos da parte inferior (continuidade do mesmo armário!)
+        // 4 Esferas nos cantos frontais
         const sphGeo = new THREE.SphereGeometry(0.032, 14, 12);
         const lowCorners = [
-          [xL + 0.012, baseH + 0.018, zMold + moldD * 0.6],
-          [xR - 0.012, baseH + 0.018, zMold + moldD * 0.6],
+          [xL + 0.012, baseH + 0.016, zMold + moldD * 0.6],
+          [xR - 0.012, baseH + 0.016, zMold + moldD * 0.6],
           [xL + 0.012, cut.yL - 0.016, zMold + moldD * 0.6],
           [xR - 0.012, cut.yR - 0.016, zMold + moldD * 0.6]
         ];
@@ -2122,41 +2155,22 @@
           inner.add(sph);
         }
 
-        // Prateleiras internas reais (inclusive prateleira fatiada pela diagonal!)
+        // Prateleira interna baixa (caso vista por baixo)
         const shelfDepth = D - backT - doorT - 0.02;
         const zShelf = -D / 2 + backT + 0.01;
-        for (const sy of [0.46, 0.94]) {
-          const th = 0.028;
-          // Calcula até onde em X a prateleira existe antes do corte diagonal
-          const xStart = xL + wallT;
-          let xEndBot = xR - wallT;
-          let xEndTop = xR - wallT;
-
+        const sy = 0.42, th = 0.026;
+        const xStart = xL + wallT;
+        if (cut.yL > sy + th) {
           const tBot = (sy - cut.yL) / (cut.yR - cut.yL);
           const tTop = (sy + th - cut.yL) / (cut.yR - cut.yL);
-          const xCutBot = xL + tBot * W;
-          const xCutTop = xL + tTop * W;
-
-          if (cut.yR < sy + th) {
-            xEndBot = Math.min(xEndBot, Math.max(xStart, xCutBot));
-            xEndTop = Math.min(xEndTop, Math.max(xStart, xCutTop));
-          }
+          const xEndBot = Math.min(xR - wallT, Math.max(xStart, xL + tBot * W));
+          const xEndTop = Math.min(xR - wallT, Math.max(xStart, xL + tTop * W));
           if (xEndBot > xStart + 0.05 && xEndTop > xStart + 0.03) {
             inner.add(createXYExtrude(
               [[xStart, sy], [xEndBot, sy], [xEndTop, sy + th], [xStart, sy + th]],
               shelfDepth, zShelf, darkInnerMat
             ));
           }
-        }
-
-        // Divisória vertical central interna (cortada no topo pela diagonal)
-        if (yCutAt(0, cut) > baseH + 0.2) {
-          const yC1 = yCutAt(-0.014, cut);
-          const yC2 = yCutAt(0.014, cut);
-          inner.add(createXYExtrude(
-            [[-0.014, baseH], [0.014, baseH], [0.014, yC2 - 0.01], [-0.014, yC1 - 0.01]],
-            shelfDepth, zShelf, darkInnerMat
-          ));
         }
       }
 
@@ -2165,8 +2179,11 @@
         inner.rotation.z = cut.rotZ;
         inner.position.set(cut.xShift, cut.yShift, 0);
       } else if (isUpper && state.upperPosture === 'upright') {
-        // Caso usuário escolha alinhar em pé, apoia a ponta mais baixa perto do chão
         inner.position.set(0, -cut.yR + 0.02, 0);
+      } else if (!isUpper) {
+        // Parte inferior: bem menor, de ponta-cabeça, apoiada no corte diagonal como se estivesse enterrada no chão
+        inner.rotation.z = cut.lowRotZ;
+        inner.position.set(cut.lowXShift, cut.lowYShift, 0);
       }
       outer.add(inner);
       return outer;
@@ -2205,7 +2222,8 @@
       const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.02, bevelSegments: 3 });
       geo.rotateX(-Math.PI / 2);
 
-      const puddle = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf4efe0, roughness: 0.12, metalness: 0.05 }));
+      // Cor levemente amarelada com brilho úmido
+      const puddle = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xefe199, roughness: 0.11, metalness: 0.04 }));
       puddle.position.y = 0.005; puddle.receiveShadow = true; grp.add(puddle);
 
       const bugBody = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.14, 14, 10), new THREE.MeshStandardMaterial({ color: 0x1c1714, roughness: 0.35 }));
@@ -2319,7 +2337,7 @@
         rootGroup.add(doorGrp);
       }
 
-      // Armário Único Cortado na Diagonal (Parte Superior + Parte Inferior)
+      // Armário Único Cortado na Diagonal (Parte Superior + Parte Inferior invertida)
       const wUpper = createDiagonalWardrobeHalf(true, cut);
       wUpper.position.set(upperHalf.x, 0, upperHalf.z);
       wUpper.rotation.y = upperHalf.ry;
@@ -2374,10 +2392,10 @@
         camera.position.set(upperHalf.x + vx - vz * 0.28, 1.55, upperHalf.z + vz + vx * 0.28);
         controls.target.set(upperHalf.x, 0.58, upperHalf.z);
       } else if (preset === 'w2') {
-        const vx = Math.sin(lowerHalf.ry) * 2.3;
-        const vz = Math.cos(lowerHalf.ry) * 2.3;
-        camera.position.set(lowerHalf.x + vx - vz * 0.25, 2.05, lowerHalf.z + vz + vx * 0.25);
-        controls.target.set(lowerHalf.x, 0.72, lowerHalf.z);
+        const vx = Math.sin(lowerHalf.ry) * 2.2;
+        const vz = Math.cos(lowerHalf.ry) * 2.2;
+        camera.position.set(lowerHalf.x + vx - vz * 0.28, 1.35, lowerHalf.z + vz + vx * 0.28);
+        controls.target.set(lowerHalf.x, 0.34, lowerHalf.z);
       } else if (preset === 'goo') {
         camera.position.set(goo.x - 1.9, 1.7, goo.z - 1.9);
         controls.target.set(goo.x, 0.1, goo.z);
