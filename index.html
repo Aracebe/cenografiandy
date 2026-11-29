@@ -14,10 +14,10 @@
       --muted: #9898a6;
       --ochre: #d69652;
       --ochre-dim: rgba(214, 150, 82, 0.16);
-      --accent: #ffffff;
+      --glass-accent: #8dd3ee;
       --radius: 10px;
       --header-h: 58px;
-      --sidebar-w: 320px;
+      --sidebar-w: 324px;
     }
 
     * {
@@ -183,6 +183,17 @@
       border-color: rgba(214, 150, 82, 0.6);
     }
 
+    .btn-glass {
+      background: rgba(141, 211, 238, 0.12);
+      color: #b7e8fa;
+      border-color: rgba(141, 211, 238, 0.34);
+    }
+
+    .btn-glass:hover {
+      background: rgba(141, 211, 238, 0.22);
+      border-color: rgba(141, 211, 238, 0.58);
+    }
+
     .btn-small {
       padding: 7px 10px;
       font-size: 11.5px;
@@ -331,7 +342,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Custom Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -385,7 +395,6 @@
       border-color: var(--ochre);
     }
 
-    /* Custom Toggle Switch */
     .toggle-item {
       display: flex;
       align-items: center;
@@ -441,12 +450,6 @@
       background: #121217;
     }
 
-    .btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
     /* ================= VIEWPORTS ================= */
     .viewports {
       flex: 1;
@@ -492,6 +495,14 @@
       pointer-events: none;
     }
 
+    .pane-top-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+
     .pane-badge {
       background: rgba(15, 15, 20, 0.82);
       backdrop-filter: blur(10px);
@@ -504,7 +515,7 @@
       letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
@@ -513,6 +524,33 @@
       height: 7px;
       border-radius: 50%;
       background: var(--ochre);
+    }
+
+    .quick-pill-btn {
+      background: rgba(15, 15, 20, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e4e4ee;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .quick-pill-btn:hover {
+      background: rgba(36, 36, 48, 0.92);
+    }
+
+    .quick-pill-btn.active {
+      background: rgba(214, 150, 82, 0.22);
+      border-color: rgba(214, 150, 82, 0.6);
+      color: #f7cfa2;
     }
 
     .stats-pill {
@@ -562,11 +600,11 @@
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       max-width: 100%;
       overflow-x: auto;
       padding: 5px;
-      background: rgba(15, 15, 20, 0.84);
+      background: rgba(15, 15, 20, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -578,11 +616,19 @@
       display: none;
     }
 
+    .cam-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
     .cam-btn {
       background: transparent;
       color: #c8c8d4;
       border: 1px solid transparent;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 7px;
       font-size: 11px;
       font-weight: 600;
@@ -599,6 +645,17 @@
     .cam-btn.active {
       background: var(--ochre);
       color: #111115;
+    }
+
+    .cam-btn.cam-glass.active {
+      background: var(--glass-accent);
+      color: #0b141a;
+    }
+
+    .cam-btn.toggle-on {
+      background: rgba(141, 211, 238, 0.2);
+      border-color: rgba(141, 211, 238, 0.5);
+      color: #c4edfc;
     }
 
     .hint-3d {
@@ -647,7 +704,6 @@
       z-index: 20;
     }
 
-    /* Mobile FAB & Drawer Backdrop */
     .drawer-backdrop {
       display: none;
       position: fixed;
@@ -674,7 +730,6 @@
       z-index: 30;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 70px;
@@ -700,7 +755,7 @@
     }
 
     /* ================= RESPONSIVE / MOBILE ================= */
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .stats-pill {
         display: none;
       }
@@ -737,15 +792,14 @@
         font-size: 11px;
       }
 
-      /* Turn sidebar into slide-up bottom sheet */
       aside.controls {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
         width: 100%;
-        height: 70vh;
-        max-height: 620px;
+        height: 72vh;
+        max-height: 640px;
         border-right: none;
         border-top: 1px solid #353544;
         border-radius: 18px 18px 0 0;
@@ -820,7 +874,7 @@
       </div>
       <div class="brand-text">
         <h1>A Paixão Segundo G.H.</h1>
-        <span>Caixa Branca na Caixa Preta • Linóleo Branco Liso • Armário em Corte Diagonal</span>
+        <span>Caixa Branca na Caixa Preta • Linóleo Branco • Teto c/ Cacos de Vidro</span>
       </div>
     </div>
 
@@ -853,7 +907,46 @@
       </div>
 
       <div class="controls-scroll">
-        <!-- GRUPO 1: ARMÁRIO ÚNICO EM CORTE DIAGONAL -->
+        <!-- GRUPO 1: TETO & CACOS DE VIDRO -->
+        <div class="control-card">
+          <div class="card-head" onclick="toggleCard(this)">
+            <h2 style="color: var(--glass-accent);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 19 9 14 22 5 14 12 2"/><line x1="12" y1="2" x2="12" y2="9"/></svg>
+              Teto & Cacos de Vidro (Nylon)
+            </h2>
+            <svg class="card-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="card-body">
+            <label class="toggle-item">
+              <span>Mostrar Teto (Com / Sem Teto)</span>
+              <span class="switch"><input type="checkbox" id="chkCeiling" checked /><span class="slider-pill"></span></span>
+            </label>
+
+            <label class="toggle-item">
+              <span>Cacos de Vidro Suspensos</span>
+              <span class="switch"><input type="checkbox" id="chkGlass" checked /><span class="slider-pill"></span></span>
+            </label>
+
+            <div class="field">
+              <div class="field-row"><span>Quantidade de Cacos</span><span class="val" id="valGlassCount">42 cacos</span></div>
+              <input type="range" id="inpGlassCount" min="0" max="120" step="2" value="42" />
+            </div>
+
+            <div class="field">
+              <div class="field-row"><span>Tamanho dos Cacos</span><span class="val" id="valGlassScale">1.0×</span></div>
+              <input type="range" id="inpGlassScale" min="0.4" max="2.5" step="0.1" value="1.0" />
+            </div>
+
+            <div class="field">
+              <div class="field-row"><span>Altura Mínima dos Cacos</span><span class="val" id="valGlassMinY">2.5 m</span></div>
+              <input type="range" id="inpGlassMinY" min="2.0" max="4.2" step="0.1" value="2.5" />
+            </div>
+
+            <button class="btn btn-glass btn-small" onclick="randomizeGlass()">Sortear Formatos & Posição dos Cacos</button>
+          </div>
+        </div>
+
+        <!-- GRUPO 2: ARMÁRIO ÚNICO EM CORTE DIAGONAL -->
         <div class="control-card">
           <div class="card-head" onclick="toggleCard(this)">
             <h2>
@@ -864,7 +957,7 @@
           </div>
           <div class="card-body">
             <div class="info-callout">
-              <strong>1 único armário</strong> cortado na diagonal: a <strong>parte superior</strong> (referência da foto) repousa inclinada em um canto, e a <strong>parte inferior</strong> — bem menor — fica <strong>de ponta-cabeça</strong> no canto oposto, como se estivesse enterrada no chão.
+              <strong>1 único armário</strong> cortado na diagonal: a <strong>parte superior</strong> repousa inclinada em um canto, e a <strong>parte inferior</strong> — bem menor — fica <strong>de ponta-cabeça</strong> no canto oposto, como se estivesse enterrada no chão.
             </div>
 
             <div class="field">
@@ -896,8 +989,8 @@
           </div>
         </div>
 
-        <!-- GRUPO 2: DIMENSÕES DO ESPAÇO -->
-        <div class="control-card">
+        <!-- GRUPO 3: DIMENSÕES DO ESPAÇO -->
+        <div class="control-card collapsed">
           <div class="card-head" onclick="toggleCard(this)">
             <h2>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
@@ -922,7 +1015,7 @@
           </div>
         </div>
 
-        <!-- GRUPO 3: GOSMA & CADEIRAS -->
+        <!-- GRUPO 4: GOSMA & CADEIRAS -->
         <div class="control-card">
           <div class="card-head" onclick="toggleCard(this)">
             <h2>
@@ -945,7 +1038,7 @@
           </div>
         </div>
 
-        <!-- GRUPO 4: ATMOSFERA & CAMADAS -->
+        <!-- GRUPO 5: ATMOSFERA & CAMADAS -->
         <div class="control-card">
           <div class="card-head" onclick="toggleCard(this)">
             <h2>
@@ -992,8 +1085,14 @@
     <main class="viewports" id="viewports">
       <section class="pane" id="pane3d">
         <div class="pane-top-bar">
-          <div class="pane-badge"><span class="dot"></span> Render 3D Interativo</div>
-          <div class="stats-pill" id="statsPill">8,0 × 10,0 × 5,0 m • 80 m² • 24 cadeiras</div>
+          <div class="pane-top-left">
+            <div class="pane-badge"><span class="dot"></span> Render 3D</div>
+            <button class="quick-pill-btn active" id="btnQuickCeiling" onclick="quickToggleCeiling()" title="Alternar visibilidade do teto">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+              <span id="lblQuickCeiling">Teto: Visível</span>
+            </button>
+          </div>
+          <div class="stats-pill" id="statsPill">8,0 × 10,0 × 5,0 m • 24 cad. • 42 cacos</div>
         </div>
 
         <div id="canvas3d-wrap">
@@ -1007,13 +1106,20 @@
           <div class="camera-bar" id="cameraBar">
             <button class="cam-btn active" data-cam="persp" onclick="setCamera('persp', this)">Perspectiva</button>
             <button class="cam-btn" data-cam="top" onclick="setCamera('top', this)">Topo</button>
+            <div class="cam-sep"></div>
+            <button class="cam-btn cam-glass" data-cam="int-ceiling" onclick="setCamera('int-ceiling', this)">Olhar p/ Teto</button>
+            <button class="cam-btn" data-cam="int-center" onclick="setCamera('int-center', this)">Int. Centro</button>
             <button class="cam-btn" data-cam="door" onclick="setCamera('door', this)">Da Porta</button>
-            <button class="cam-btn" data-cam="inside" onclick="setCamera('inside', this)">Dentro da Cena</button>
-            <button class="cam-btn" data-cam="w1" onclick="setCamera('w1', this)">Foco: Armário Sup.</button>
-            <button class="cam-btn" data-cam="w2" onclick="setCamera('w2', this)">Foco: Armário Inf.</button>
-            <button class="cam-btn" data-cam="goo" onclick="setCamera('goo', this)">Foco: Gosma</button>
+            <button class="cam-btn" data-cam="int-corner" onclick="setCamera('int-corner', this)">Int. Canto Dir.</button>
+            <button class="cam-btn" data-cam="int-back" onclick="setCamera('int-back', this)">Int. Fundo</button>
+            <div class="cam-sep"></div>
+            <button class="cam-btn" data-cam="w1" onclick="setCamera('w1', this)">Armário Sup.</button>
+            <button class="cam-btn" data-cam="w2" onclick="setCamera('w2', this)">Armário Inf.</button>
+            <button class="cam-btn" data-cam="goo" onclick="setCamera('goo', this)">Gosma</button>
+            <div class="cam-sep"></div>
+            <button class="cam-btn" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Girar câmera automaticamente">Auto-Giro</button>
           </div>
-          <div class="hint-3d">Arraste para girar • Scroll / pinça para zoom • Botão direito para mover</div>
+          <div class="hint-3d">Arraste para girar (inclina para cima p/ ver o teto) • Scroll / pinça p/ zoom</div>
         </div>
       </section>
 
@@ -1034,8 +1140,10 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
       Ajustes & Controles
     </button>
+    <button class="btn btn-glass" onclick="randomizeGlass()" title="Sortear Cacos de Vidro">
+      Cacos
+    </button>
     <button class="btn" onclick="randomizeChairs()" title="Sortear Cadeiras">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
       Cadeiras
     </button>
   </div>
@@ -1061,7 +1169,7 @@
       roomDepth: 10.0,
       roomHeight: 5.0,
       wardrobe2Pos: 'top-left',
-      upperPosture: 'tilted', // 'tilted' | 'upright'
+      upperPosture: 'tilted',
       cutAngleDeg: 31,
       swapWardrobes: false,
       gooScale: 1.6,
@@ -1069,10 +1177,17 @@
       lightMode: 'gh',
       voileOpacity: 0.72,
       showBlackBox: true,
+      showCeiling: true,
+      showGlass: true,
+      glassCount: 42,
+      glassScale: 1.0,
+      glassMinY: 2.5,
       showVoile: true,
       showGrid: false,
       showLabels: true,
+      autoRotate: false,
       chairs: [],
+      glassShards: [],
       viewMode: 'split'
     };
 
@@ -1226,11 +1341,66 @@
       updateStatsPill();
     }
 
+    // Gera cacos de vidro com formatos irregulares variados (3 a 6 pontas)
+    function generateGlassShards() {
+      const HW = state.roomWidth / 2 - 0.48;
+      const HD = state.roomDepth / 2 - 0.48;
+      const maxH = Math.max(state.glassMinY + 0.25, state.roomHeight - 0.28);
+      const minH = Math.min(state.glassMinY, maxH - 0.15);
+
+      const shards = [];
+      for (let i = 0; i < state.glassCount; i++) {
+        const nVerts = [3, 3, 4, 4, 5, 6][Math.floor(Math.random() * 6)];
+        const baseR = 0.08 + Math.random() * 0.15;
+        const elongX = 0.8 + Math.random() * 1.45;
+        const elongY = 0.9 + Math.random() * 1.35;
+
+        const pts = [];
+        let maxY = -Infinity;
+        for (let k = 0; k < nVerts; k++) {
+          const sector = (k / nVerts) * Math.PI * 2;
+          const jitter = (Math.random() - 0.5) * (Math.PI / nVerts) * 0.88;
+          const a = sector + jitter;
+          const r = baseR * (0.48 + Math.random() * 0.82);
+          const px = Math.cos(a) * r * elongX;
+          const py = Math.sin(a) * r * elongY;
+          if (py > maxY) maxY = py;
+          pts.push([px, py]);
+        }
+
+        let topX = 0;
+        for (const p of pts) {
+          if (p[1] === maxY) topX = p[0];
+        }
+        const anchoredPts = pts.map(([px, py]) => [px - topX, py - maxY]);
+
+        shards.push({
+          x: (Math.random() * 2 - 1) * HW,
+          z: (Math.random() * 2 - 1) * HD,
+          y: minH + Math.random() * (maxH - minH),
+          rx: (Math.random() - 0.5) * 0.42,
+          ry: Math.random() * Math.PI * 2,
+          rz: (Math.random() - 0.5) * 0.42,
+          thickness: 0.006 + Math.random() * 0.006,
+          pts: anchoredPts
+        });
+      }
+      state.glassShards = shards;
+      updateStatsPill();
+    }
+
+    function randomizeGlass() {
+      generateGlassShards();
+      rebuild3DScene();
+      drawFloorPlan();
+      showToast(`${state.glassShards.length} cacos de vidro sorteados no teto`);
+    }
+
     function updateStatsPill() {
-      const area = state.roomWidth * state.roomDepth;
       const el = document.getElementById('statsPill');
       if (el) {
-        el.textContent = `${state.roomWidth.toFixed(1)} × ${state.roomDepth.toFixed(1)} × ${state.roomHeight.toFixed(1)} m • ${area.toFixed(0)} m² • ${state.chairs.length} cadeiras`;
+        const glassInfo = state.showGlass ? ` • ${state.glassShards.length} cacos` : '';
+        el.textContent = `${state.roomWidth.toFixed(1)} × ${state.roomDepth.toFixed(1)} × ${state.roomHeight.toFixed(1)} m • ${state.chairs.length} cad.${glassInfo}`;
       }
     }
 
@@ -1260,10 +1430,34 @@
       document.getElementById('valDepth').textContent = '10.0 m';
       document.getElementById('valHeight').textContent = '5.0 m';
       generateRandomChairs();
+      generateGlassShards();
       rebuild3DScene();
       setupLighting();
       drawFloorPlan();
       showToast('Dimensões restauradas: 8,0 × 10,0 × 5,0 m');
+    }
+
+    function syncCeilingUI() {
+      const btn = document.getElementById('btnQuickCeiling');
+      const lbl = document.getElementById('lblQuickCeiling');
+      const chk = document.getElementById('chkCeiling');
+      if (chk) chk.checked = state.showCeiling;
+      if (btn) btn.classList.toggle('active', state.showCeiling);
+      if (lbl) lbl.textContent = state.showCeiling ? 'Teto: Visível' : 'Teto: Oculto';
+    }
+
+    function quickToggleCeiling() {
+      state.showCeiling = !state.showCeiling;
+      syncCeilingUI();
+      rebuild3DScene();
+      showToast(state.showCeiling ? 'Teto visível (com urdimento)' : 'Teto oculto');
+    }
+
+    function toggleAutoRotate() {
+      state.autoRotate = !state.autoRotate;
+      const btn = document.getElementById('btnAutoRotate');
+      if (btn) btn.classList.toggle('toggle-on', state.autoRotate);
+      showToast(state.autoRotate ? 'Auto-Giro 360° ativado' : 'Auto-Giro desativado');
     }
 
     // =========================================================
@@ -1299,7 +1493,7 @@
       ctx.fillStyle = '#555560';
       ctx.font = '500 15px Inter, sans-serif';
       ctx.fillText(
-        `Caixa Branca (Voal + Linóleo Branco) na Caixa Preta  |  ${state.roomWidth.toFixed(1)} × ${state.roomDepth.toFixed(1)} × ${state.roomHeight.toFixed(1)} m  •  Armário Único (Corte ${state.cutAngleDeg}°)`,
+        `Caixa Branca na Caixa Preta  |  ${state.roomWidth.toFixed(1)} × ${state.roomDepth.toFixed(1)} × ${state.roomHeight.toFixed(1)} m  •  Armário Corte ${state.cutAngleDeg}°  •  ${state.showGlass ? state.glassShards.length + ' cacos (' + state.glassScale.toFixed(1) + '×)' : 'Sem cacos'}`,
         75, 80
       );
 
@@ -1307,7 +1501,6 @@
       ctx.fillStyle = '#fcfcfd';
       ctx.fillRect(originX, originY, drawW, drawH);
 
-      // Grade 1x1m (somente se ativada)
       if (state.showGrid) {
         ctx.save();
         ctx.strokeStyle = '#e4e4e7';
@@ -1554,6 +1747,40 @@
         ctx.restore();
       }
 
+      // Projeção dos cacos de vidro suspensos no teto
+      if (state.showGlass && state.glassShards.length > 0) {
+        const gs = state.glassScale;
+        ctx.save();
+        ctx.fillStyle = 'rgba(120, 200, 232, 0.28)';
+        ctx.strokeStyle = '#3b82a6';
+        ctx.lineWidth = 1.3;
+        for (const sh of state.glassShards) {
+          const sx = toPxX(sh.x);
+          const sy = toPxY(sh.z);
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(-sh.ry);
+          ctx.beginPath();
+          for (let i = 0; i < sh.pts.length; i++) {
+            const px = sh.pts[i][0] * gs * pxPerMeter * 0.72;
+            const py = sh.pts[i][1] * gs * pxPerMeter * 0.42;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#255c78';
+          ctx.beginPath();
+          ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(120, 200, 232, 0.28)';
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
       // Cotas (Largura e Profundidade)
       ctx.save();
       ctx.strokeStyle = '#333333';
@@ -1611,45 +1838,54 @@
       const legY = 1125;
       ctx.strokeStyle = '#222222';
       ctx.lineWidth = 1.5;
-      ctx.strokeRect(75, legY, W - 150, 230);
+      ctx.strokeRect(75, legY, W - 150, 245);
 
       ctx.fillStyle = '#111111';
       ctx.font = '700 15px Inter, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('LEGENDA E ESPECIFICAÇÃO CENOGRÁFICA', 98, legY + 32);
+      ctx.fillText('LEGENDA E ESPECIFICAÇÃO CENOGRÁFICA', 98, legY + 30);
 
-      ctx.font = '500 13.5px Inter, sans-serif';
+      ctx.font = '500 13px Inter, sans-serif';
       const col1X = 98, col2X = 600;
 
-      ctx.fillStyle = '#141418'; ctx.fillRect(col1X, legY + 52, 24, 14);
-      ctx.fillStyle = '#222'; ctx.fillText(`Caixa Preta (${state.roomWidth.toFixed(0)}×${state.roomDepth.toFixed(0)}×${state.roomHeight.toFixed(0)} m)`, col1X + 34, legY + 64);
+      ctx.fillStyle = '#141418'; ctx.fillRect(col1X, legY + 48, 24, 14);
+      ctx.fillStyle = '#222'; ctx.fillText(`Caixa Preta (${state.roomWidth.toFixed(0)}×${state.roomDepth.toFixed(0)}×${state.roomHeight.toFixed(0)} m)`, col1X + 34, legY + 60);
 
       ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(col1X, legY + 94);
-      ctx.quadraticCurveTo(col1X + 6, legY + 87, col1X + 12, legY + 94);
-      ctx.quadraticCurveTo(col1X + 18, legY + 101, col1X + 24, legY + 94);
+      ctx.moveTo(col1X, legY + 88);
+      ctx.quadraticCurveTo(col1X + 6, legY + 81, col1X + 12, legY + 88);
+      ctx.quadraticCurveTo(col1X + 18, legY + 95, col1X + 24, legY + 88);
       ctx.stroke();
-      ctx.fillStyle = '#222'; ctx.fillText('Cortina de Voal Branco (Perímetro interno)', col1X + 34, legY + 98);
+      ctx.fillStyle = '#222'; ctx.fillText('Cortina de Voal Branco (Perímetro interno)', col1X + 34, legY + 92);
 
       ctx.fillStyle = '#fcfcfd'; ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1;
-      ctx.fillRect(col1X, legY + 116, 24, 16); ctx.strokeRect(col1X, legY + 116, 24, 16);
-      ctx.fillStyle = '#222'; ctx.fillText('Piso em Linóleo Branco (Liso)', col1X + 34, legY + 129);
+      ctx.fillRect(col1X, legY + 109, 24, 15); ctx.strokeRect(col1X, legY + 109, 24, 15);
+      ctx.fillStyle = '#222'; ctx.fillText('Piso em Linóleo Branco (Liso)', col1X + 34, legY + 122);
+
+      ctx.fillStyle = 'rgba(120, 200, 232, 0.35)'; ctx.strokeStyle = '#3b82a6'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(col1X + 2, legY + 153);
+      ctx.lineTo(col1X + 14, legY + 139);
+      ctx.lineTo(col1X + 23, legY + 151);
+      ctx.lineTo(col1X + 10, legY + 157);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#222'; ctx.fillText(`Cacos de vidro no teto (${state.showGlass ? state.glassShards.length : 0} un., esc. ${state.glassScale.toFixed(1)}×)`, col1X + 34, legY + 153);
 
       ctx.fillStyle = '#d39757'; ctx.strokeStyle = '#3b2410'; ctx.lineWidth = 1.5;
-      ctx.fillRect(col2X, legY + 50, 24, 16); ctx.strokeRect(col2X, legY + 50, 24, 16);
-      ctx.fillStyle = '#222'; ctx.fillText(`Armário Único Cortado na Diagonal (${state.cutAngleDeg}° — 2 cantos)`, col2X + 34, legY + 64);
+      ctx.fillRect(col2X, legY + 47, 24, 15); ctx.strokeRect(col2X, legY + 47, 24, 15);
+      ctx.fillStyle = '#222'; ctx.fillText(`Armário Único Cortado na Diagonal (${state.cutAngleDeg}° — 2 cantos)`, col2X + 34, legY + 60);
 
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#222';
-      ctx.beginPath(); ctx.arc(col2X + 12, legY + 93, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#222'; ctx.fillText(`Cadeiras do público em cena (${state.chairs.length} un.)`, col2X + 34, legY + 98);
+      ctx.beginPath(); ctx.arc(col2X + 12, legY + 88, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#222'; ctx.fillText(`Cadeiras do público em cena (${state.chairs.length} un.)`, col2X + 34, legY + 92);
 
       ctx.fillStyle = '#f3e7a4'; ctx.strokeStyle = '#a38d43';
-      ctx.beginPath(); ctx.ellipse(col2X + 12, legY + 125, 11, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#222'; ctx.fillText('Gosma da Barata (Canto Inferior Direito)', col2X + 34, legY + 129);
+      ctx.beginPath(); ctx.ellipse(col2X + 12, legY + 118, 11, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#222'; ctx.fillText('Gosma da Barata (Canto Inferior Direito)', col2X + 34, legY + 122);
 
-      // Escala Gráfica exata
-      const scaleStartX = 98, scaleY = legY + 190;
+      const scaleStartX = 98, scaleY = legY + 204;
       ctx.fillStyle = '#111';
       ctx.font = '600 12px Inter, sans-serif';
       ctx.fillText('ESCALA GRÁFICA (metros):', scaleStartX, scaleY - 8);
@@ -1676,7 +1912,6 @@
     const threeAvailable = typeof THREE !== 'undefined';
 
     function buildProceduralTextures() {
-      // 1. Madeira do Armário (tábuas horizontais + veios quentes)
       const cW = document.createElement('canvas');
       cW.width = 512; cW.height = 512;
       const gW = cW.getContext('2d');
@@ -1706,7 +1941,6 @@
       texWoodBump.wrapT = THREE.RepeatWrapping;
       texWoodBump.repeat.set(1.2, 1.2);
 
-      // 2. Madeira crua do corte diagonal
       const cC = document.createElement('canvas');
       cC.width = 256; cC.height = 256;
       const gC = cC.getContext('2d');
@@ -1721,7 +1955,7 @@
       texCutWood.wrapT = THREE.RepeatWrapping;
       texCutWood.encoding = THREE.sRGBEncoding;
 
-      // 3. PISO EM LINÓLEO BRANCO LISO (sem linhas, sem emendas, sem quadriculado)
+      // Linóleo branco liso
       const cF = document.createElement('canvas');
       cF.width = 256; cF.height = 256;
       const gF = cF.getContext('2d');
@@ -1737,7 +1971,6 @@
       texFloor.repeat.set(3, 3);
       texFloor.encoding = THREE.sRGBEncoding;
 
-      // Rugosidade uniforme acetinada-fosca típica de linóleo cênico
       const cFR = document.createElement('canvas');
       cFR.width = 256; cFR.height = 256;
       const gFR = cFR.getContext('2d');
@@ -1759,9 +1992,9 @@
       const wrap = document.getElementById('canvas3d-wrap');
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x070709);
-      scene.fog = new THREE.FogExp2(0x070709, 0.014);
+      scene.fog = new THREE.FogExp2(0x070709, 0.013);
 
-      camera = new THREE.PerspectiveCamera(46, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      camera = new THREE.PerspectiveCamera(48, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
       camera.position.set(0, 9.8, 12.8);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -1771,14 +2004,15 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.14;
       wrap.appendChild(renderer.domElement);
 
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.065;
-      controls.maxPolarAngle = Math.PI / 2 - 0.025;
-      controls.minDistance = 1.4;
+      controls.minPolarAngle = 0.04;
+      controls.maxPolarAngle = Math.PI - 0.06;
+      controls.minDistance = 0.8;
       controls.maxDistance = 28;
       controls.target.set(0, 1.0, 0);
 
@@ -1809,7 +2043,7 @@
       const { upperHalf, lowerHalf, goo } = getLayoutPositions();
 
       if (state.lightMode === 'tech') {
-        const hemi = new THREE.HemisphereLight(0xffffff, 0x3b3b42, 0.92);
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x3b3b42, 0.95);
         const dir = new THREE.DirectionalLight(0xffffff, 0.95);
         dir.position.set(4, Ht + 5, 5);
         dir.castShadow = true;
@@ -1822,10 +2056,13 @@
         const hemi = new THREE.HemisphereLight(0xe6eef9, 0x222026, 0.54);
 
         const spotMain = new THREE.SpotLight(0xfffaf2, 2.35, 28, Math.PI / 2.3, 0.45, 0.95);
-        spotMain.position.set(0, Ht + 1.4, 0.5);
+        spotMain.position.set(0, Ht - 0.1, 0.5);
         spotMain.castShadow = true;
         spotMain.shadow.mapSize.set(2048, 2048);
         spotMain.shadow.bias = -0.0004;
+
+        const glassBounce = new THREE.PointLight(0xd9f1ff, 0.85, 13);
+        glassBounce.position.set(0, 2.2, 0);
 
         const spotW1 = new THREE.SpotLight(0xffdfb8, 1.35, 12, Math.PI / 4, 0.55, 1.2);
         spotW1.position.set(upperHalf.x * 0.65, Ht - 0.3, upperHalf.z * 0.65);
@@ -1840,25 +2077,28 @@
         const doorGlow = new THREE.PointLight(0xffffff, 0.9, 9);
         doorGlow.position.set(-state.roomWidth / 2 - 0.35, 1.5, state.roomDepth / 2 - 0.95);
 
-        const rim = new THREE.DirectionalLight(0xaac4ff, 0.4);
+        const rim = new THREE.DirectionalLight(0xaac4ff, 0.42);
         rim.position.set(-6, 5, -6);
 
-        lightsGroup.add(hemi, spotMain, doorGlow, rim);
+        lightsGroup.add(hemi, spotMain, glassBounce, doorGlow, rim);
       } else {
-        const hemi = new THREE.HemisphereLight(0xa4b8d0, 0x141418, 0.32);
+        const hemi = new THREE.HemisphereLight(0xa4b8d0, 0x141418, 0.34);
         const key1 = new THREE.SpotLight(0xfff6e8, 2.6, 22, Math.PI / 4.2, 0.22, 1.0);
-        key1.position.set(3.0, Ht + 0.2, -2.8);
+        key1.position.set(3.0, Ht - 0.1, -2.8);
         key1.castShadow = true;
         key1.shadow.mapSize.set(2048, 2048);
         key1.shadow.bias = -0.0004;
 
-        const key2 = new THREE.SpotLight(0xbcd8ff, 1.55, 20, Math.PI / 3.2, 0.35, 1.0);
-        key2.position.set(-3.4, Ht - 0.4, 2.8);
+        const key2 = new THREE.SpotLight(0xbcd8ff, 1.6, 20, Math.PI / 3.2, 0.35, 1.0);
+        key2.position.set(-3.4, Ht - 0.3, 2.8);
+
+        const glassRim = new THREE.PointLight(0xcbeeff, 0.75, 12);
+        glassRim.position.set(0, 2.8, 0);
 
         const gooSpot = new THREE.SpotLight(0xffffff, 1.15, 10, Math.PI / 5, 0.5, 1.2);
-        gooSpot.position.set(goo.x - 0.8, Ht - 0.5, goo.z - 0.8);
+        gooSpot.position.set(goo.x - 0.8, Ht - 0.4, goo.z - 0.8);
         gooSpot.target.position.set(goo.x, 0, goo.z);
-        lightsGroup.add(hemi, key1, key2, gooSpot, gooSpot.target);
+        lightsGroup.add(hemi, key1, key2, glassRim, gooSpot, gooSpot.target);
       }
     }
 
@@ -1897,7 +2137,6 @@
       }));
     }
 
-    // Helper: cria prisma poligonal no plano XY extrudado em Z
     function createXYExtrude(points2D, depthZ, zStart, mat) {
       const shape = new THREE.Shape();
       shape.moveTo(points2D[0][0], points2D[0][1]);
@@ -1912,7 +2151,6 @@
       return mesh;
     }
 
-    // Helper: faixa de borda ao longo do corte diagonal
     function createDiagonalCutEdge(x0, x1, zStart, depthZ, cut, thickness, mat, isUpper) {
       const y0 = yCutAt(x0, cut);
       const y1 = yCutAt(x1, cut);
@@ -1931,9 +2169,6 @@
       );
     }
 
-    // =========================================================
-    // ARMÁRIO ÚNICO CORTADO NA DIAGONAL (BASEADO NA FOTO)
-    // =========================================================
     function createDiagonalWardrobeHalf(isUpper, cut) {
       const { W, D, H, wallT, backT, doorT, baseH } = WARDROBE;
 
@@ -1977,17 +2212,13 @@
       const yMaxLeft = isUpper ? H - wallT : cut.yL;
       const yMaxRight = isUpper ? H - wallT : cut.yR;
 
-      // 1. PAINEL TRASEIRO
       inner.add(createXYExtrude(
         [[xL, yMinLeft], [xR, yMinRight], [xR, yMaxRight], [xL, yMaxLeft]],
-        backT,
-        -D / 2,
-        woodMat
+        backT, -D / 2, woodMat
       ));
       const backCut = createDiagonalCutEdge(xL, xR, -D / 2, backT + 0.002, cut, 0.014, cutMat, isUpper);
       if (backCut) inner.add(backCut);
 
-      // 2. PAREDE LATERAL ESQUERDA
       {
         const xa = xL, xb = xL + wallT;
         const ya0 = isUpper ? yCutAt(xa, cut) : 0;
@@ -1999,7 +2230,6 @@
         if (cLeft) inner.add(cLeft);
       }
 
-      // 3. PAREDE LATERAL DIREITA
       {
         const xa = xR - wallT, xb = xR;
         const ya0 = isUpper ? yCutAt(xa, cut) : 0;
@@ -2011,7 +2241,6 @@
         if (cRight) inner.add(cRight);
       }
 
-      // 4. PORTAS DUPLAS FRONTAIS + MOLDURA EM RELEVO
       const zDoor = D / 2 - doorT;
       const gap = 0.006;
       const dLeftA = xL + wallT * 0.7, dLeftB = -gap;
@@ -2213,6 +2442,75 @@
       return grp;
     }
 
+    // Constrói os cacos de vidro variados + fios de nylon amarrados ao teto
+    function createSuspendedGlassGroup(W, D, Ht) {
+      const grp = new THREE.Group();
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xdff5ff,
+        roughness: 0.06,
+        metalness: 0.12,
+        transparent: true,
+        opacity: 0.56,
+        reflectivity: 0.95,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        side: THREE.DoubleSide
+      });
+
+      const edgeMat = new THREE.LineBasicMaterial({
+        color: 0xe6f8ff,
+        transparent: true,
+        opacity: 0.85
+      });
+
+      const nylonPositions = [];
+      const gs = state.glassScale;
+
+      for (const sh of state.glassShards) {
+        if (sh.y >= Ht - 0.06) continue;
+
+        nylonPositions.push(sh.x, Ht - 0.02, sh.z, sh.x, sh.y, sh.z);
+
+        const shape = new THREE.Shape();
+        shape.moveTo(sh.pts[0][0] * gs, sh.pts[0][1] * gs);
+        for (let i = 1; i < sh.pts.length; i++) {
+          shape.lineTo(sh.pts[i][0] * gs, sh.pts[i][1] * gs);
+        }
+        shape.closePath();
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: sh.thickness,
+          bevelEnabled: true,
+          bevelThickness: 0.0015,
+          bevelSize: 0.0015,
+          bevelSegments: 1
+        });
+        geo.translate(0, 0, -sh.thickness / 2);
+
+        const shardMesh = new THREE.Mesh(geo, glassMat);
+        shardMesh.position.set(sh.x, sh.y, sh.z);
+        shardMesh.rotation.set(sh.rx, sh.ry, sh.rz);
+        shardMesh.castShadow = false;
+
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 22), edgeMat);
+        shardMesh.add(edges);
+
+        grp.add(shardMesh);
+      }
+
+      if (nylonPositions.length > 0) {
+        const nylonGeo = new THREE.BufferGeometry();
+        nylonGeo.setAttribute('position', new THREE.Float32BufferAttribute(nylonPositions, 3));
+        const nylonLines = new THREE.LineSegments(
+          nylonGeo,
+          new THREE.LineBasicMaterial({ color: 0xcfdce6, transparent: true, opacity: 0.34 })
+        );
+        grp.add(nylonLines);
+      }
+
+      return grp;
+    }
+
     function rebuild3DScene() {
       if (!threeAvailable || !rootGroup) return;
       while (rootGroup.children.length > 0) rootGroup.remove(rootGroup.children[0]);
@@ -2220,7 +2518,7 @@
       const { HW, HD, cut, door, upperHalf, lowerHalf, goo } = getLayoutPositions();
       const W = state.roomWidth, D = state.roomDepth, Ht = state.roomHeight;
 
-      // Piso em linóleo branco liso e contínuo
+      // Piso em linóleo branco liso
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(W, D),
         new THREE.MeshStandardMaterial({
@@ -2278,6 +2576,36 @@
         }
       }
 
+      if (state.showCeiling) {
+        const ceilingGroup = new THREE.Group();
+        const ceilPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(W + 0.36, D + 0.36),
+          new THREE.MeshStandardMaterial({
+            color: 0x111116,
+            roughness: 0.9,
+            metalness: 0.05,
+            side: THREE.FrontSide
+          })
+        );
+        ceilPlane.rotation.x = Math.PI / 2;
+        ceilPlane.position.y = Ht;
+        ceilingGroup.add(ceilPlane);
+
+        const pipeMat = new THREE.MeshStandardMaterial({ color: 0x26262e, roughness: 0.45, metalness: 0.65 });
+        const pipeGeo = new THREE.CylinderGeometry(0.022, 0.022, W - 0.2, 8);
+        pipeGeo.rotateZ(Math.PI / 2);
+        for (let z = -HD + 1.0; z <= HD - 0.8; z += 1.6) {
+          const pipe = new THREE.Mesh(pipeGeo, pipeMat);
+          pipe.position.set(0, Ht - 0.05, z);
+          ceilingGroup.add(pipe);
+        }
+        rootGroup.add(ceilingGroup);
+      }
+
+      if (state.showGlass && state.glassShards.length > 0) {
+        rootGroup.add(createSuspendedGlassGroup(W, D, Ht));
+      }
+
       if (state.showVoile) {
         const inset = 0.14;
         const innerW = W - inset * 2, innerD = D - inset * 2, vH = Ht - 0.08;
@@ -2326,7 +2654,6 @@
         rootGroup.add(doorGrp);
       }
 
-      // Armário Único Cortado na Diagonal (Parte Superior + Parte Inferior invertida)
       const wUpper = createDiagonalWardrobeHalf(true, cut);
       wUpper.position.set(upperHalf.x, 0, upperHalf.z);
       wUpper.rotation.y = upperHalf.ry;
@@ -2350,18 +2677,23 @@
 
     function animate() {
       requestAnimationFrame(animate);
-      if (controls) controls.update();
+      if (controls) {
+        controls.autoRotate = state.autoRotate;
+        controls.autoRotateSpeed = 1.4;
+        controls.update();
+      }
       if (renderer && scene && camera) renderer.render(scene, camera);
     }
 
     function setCamera(preset, btnEl) {
       if (btnEl) {
-        document.querySelectorAll('#cameraBar .cam-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#cameraBar .cam-btn:not(#btnAutoRotate)').forEach(b => b.classList.remove('active'));
         btnEl.classList.add('active');
       }
       if (!threeAvailable || !camera || !controls) return;
 
       const { HW, HD, upperHalf, lowerHalf, goo } = getLayoutPositions();
+      const Ht = state.roomHeight;
 
       if (preset === 'persp') {
         camera.position.set(0, 9.8, 12.8);
@@ -2369,12 +2701,21 @@
       } else if (preset === 'top') {
         camera.position.set(0, 16.5, 0.01);
         controls.target.set(0, 0, 0);
+      } else if (preset === 'int-ceiling') {
+        camera.position.set(-0.6, 1.15, 2.2);
+        controls.target.set(0.2, Math.max(3.2, Ht - 0.8), -0.8);
+      } else if (preset === 'int-center') {
+        camera.position.set(-1.1, 1.55, 2.6);
+        controls.target.set(0.8, 1.4, -1.6);
       } else if (preset === 'door') {
-        camera.position.set(-HW + 0.55, 1.65, HD - 0.95);
-        controls.target.set(1.2, 1.1, -1.5);
-      } else if (preset === 'inside') {
-        camera.position.set(-1.3, 1.45, 2.5);
-        controls.target.set(1.1, 0.9, -1.5);
+        camera.position.set(-HW + 0.65, 1.65, HD - 0.95);
+        controls.target.set(1.2, 1.5, -1.4);
+      } else if (preset === 'int-corner') {
+        camera.position.set(HW - 1.2, 1.5, HD - 1.2);
+        controls.target.set(-0.8, 1.5, -1.4);
+      } else if (preset === 'int-back') {
+        camera.position.set(0, 1.55, -HD + 1.2);
+        controls.target.set(0, 1.5, 1.8);
       } else if (preset === 'w1') {
         const vx = Math.sin(upperHalf.ry) * 2.5;
         const vz = Math.cos(upperHalf.ry) * 2.5;
@@ -2454,13 +2795,16 @@
         });
       };
 
-      bindRange('inpWidth', 'valWidth', v => `${v.toFixed(1)} m`, v => { state.roomWidth = v; generateRandomChairs(); rebuild3DScene(); drawFloorPlan(); });
-      bindRange('inpDepth', 'valDepth', v => `${v.toFixed(1)} m`, v => { state.roomDepth = v; generateRandomChairs(); rebuild3DScene(); drawFloorPlan(); });
-      bindRange('inpHeight', 'valHeight', v => `${v.toFixed(1)} m`, v => { state.roomHeight = v; rebuild3DScene(); setupLighting(); updateStatsPill(); drawFloorPlan(); });
+      bindRange('inpWidth', 'valWidth', v => `${v.toFixed(1)} m`, v => { state.roomWidth = v; generateRandomChairs(); generateGlassShards(); rebuild3DScene(); drawFloorPlan(); });
+      bindRange('inpDepth', 'valDepth', v => `${v.toFixed(1)} m`, v => { state.roomDepth = v; generateRandomChairs(); generateGlassShards(); rebuild3DScene(); drawFloorPlan(); });
+      bindRange('inpHeight', 'valHeight', v => `${v.toFixed(1)} m`, v => { state.roomHeight = v; generateGlassShards(); rebuild3DScene(); setupLighting(); updateStatsPill(); drawFloorPlan(); });
       bindRange('inpCutAngle', 'valCutAngle', v => `${Math.round(v)}°`, v => { state.cutAngleDeg = Math.round(v); generateRandomChairs(); rebuild3DScene(); drawFloorPlan(); });
       bindRange('inpGoo', 'valGoo', v => `${v.toFixed(1)} m`, v => { state.gooScale = v; generateRandomChairs(); rebuild3DScene(); drawFloorPlan(); });
       bindRange('inpChairs', 'valChairs', v => `${Math.round(v)} un.`, v => { state.chairCount = Math.round(v); generateRandomChairs(); rebuild3DScene(); drawFloorPlan(); });
       bindRange('inpVoile', 'valVoile', v => `${Math.round(v * 100)}%`, v => { state.voileOpacity = v; rebuild3DScene(); });
+      bindRange('inpGlassCount', 'valGlassCount', v => `${Math.round(v)} cacos`, v => { state.glassCount = Math.round(v); generateGlassShards(); rebuild3DScene(); drawFloorPlan(); });
+      bindRange('inpGlassScale', 'valGlassScale', v => `${v.toFixed(1)}×`, v => { state.glassScale = v; rebuild3DScene(); drawFloorPlan(); });
+      bindRange('inpGlassMinY', 'valGlassMinY', v => `${v.toFixed(1)} m`, v => { state.glassMinY = v; generateGlassShards(); rebuild3DScene(); });
 
       document.getElementById('inpWardrobe2').addEventListener('change', (e) => {
         state.wardrobe2Pos = e.target.value;
@@ -2483,6 +2827,8 @@
           drawFloorPlan();
         });
       };
+      bindChk('chkCeiling', 'showCeiling', () => syncCeilingUI());
+      bindChk('chkGlass', 'showGlass', () => updateStatsPill());
       bindChk('chkSwapWardrobes', 'swapWardrobes', () => { generateRandomChairs(); setupLighting(); });
       bindChk('chkBlackBox', 'showBlackBox');
       bindChk('chkVoile', 'showVoile');
@@ -2490,7 +2836,6 @@
       bindChk('chkLabels', 'showLabels');
     }
 
-    // No mobile (< 900px), inicia direto em "3D" para melhor aproveitamento de tela
     if (window.innerWidth <= 900) {
       setViewMode('3d');
     } else {
@@ -2498,6 +2843,8 @@
     }
 
     generateRandomChairs();
+    generateGlassShards();
+    syncCeilingUI();
     bindControls();
     drawFloorPlan();
     init3D();
