@@ -820,7 +820,7 @@
       </div>
       <div class="brand-text">
         <h1>A Paixão Segundo G.H.</h1>
-        <span>Caixa Branca na Caixa Preta • Armário Único em Corte Diagonal</span>
+        <span>Caixa Branca na Caixa Preta • Linóleo Branco Liso • Armário em Corte Diagonal</span>
       </div>
     </div>
 
@@ -978,7 +978,7 @@
             </label>
             <label class="toggle-item">
               <span>Grade de Medidas (1m × 1m)</span>
-              <span class="switch"><input type="checkbox" id="chkGrid" checked /><span class="slider-pill"></span></span>
+              <span class="switch"><input type="checkbox" id="chkGrid" /><span class="slider-pill"></span></span>
             </label>
             <label class="toggle-item">
               <span>Rótulos na Planta Baixa</span>
@@ -1070,7 +1070,7 @@
       voileOpacity: 0.72,
       showBlackBox: true,
       showVoile: true,
-      showGrid: true,
+      showGrid: false,
       showLabels: true,
       chairs: [],
       viewMode: 'split'
@@ -1080,12 +1080,10 @@
       const { W, H, baseH } = WARDROBE;
       const rad = (state.cutAngleDeg * Math.PI) / 180;
       const delta = (W / 2) * Math.tan(rad);
-      // Corte baixo: apenas uma pequena parte inferior foi separada
       const midY = Math.max(0.46, delta + baseH + 0.05);
-      const yL = midY + delta; // altura do corte no lado esquerdo (-W/2)
-      const yR = midY - delta; // altura do corte no lado direito (+W/2)
+      const yL = midY + delta;
+      const yR = midY - delta;
 
-      // Transformação da Parte Superior apoiada no corte diagonal
       const rotZ = Math.atan2(yL - yR, W);
       const rotPt = (x, y, a) => ({
         x: x * Math.cos(a) - y * Math.sin(a),
@@ -1103,7 +1101,6 @@
       const cutFloorY = pB.y;
       const yShift = -cutFloorY + 0.022;
 
-      // Transformação da Parte Inferior de ponta-cabeça, enterrada/apoiada no corte diagonal
       const lowRotZ = rotZ + Math.PI;
       const qBL = rotPt(-W / 2, 0, lowRotZ);
       const qBR = rotPt(+W / 2, 0, lowRotZ);
@@ -1153,14 +1150,12 @@
         height: 2.2
       };
 
-      // Canto A (Padrão: Canto Sup. Direito)
       const posA = {
         x: HW - 1.12,
         z: -HD + 1.12
       };
       posA.ry = Math.atan2(0 - posA.x, 0 - posA.z);
 
-      // Canto B (Padrão: selecionável)
       let posB = { x: -HW + 1.05, z: -HD + 1.05 };
       if (state.wardrobe2Pos === 'left-center') {
         posB = { x: -HW + 0.72, z: 0 };
@@ -1304,15 +1299,15 @@
       ctx.fillStyle = '#555560';
       ctx.font = '500 15px Inter, sans-serif';
       ctx.fillText(
-        `Caixa Branca (Voal + Linóleo) na Caixa Preta  |  ${state.roomWidth.toFixed(1)} × ${state.roomDepth.toFixed(1)} × ${state.roomHeight.toFixed(1)} m  •  Armário Único (Corte ${state.cutAngleDeg}°)`,
+        `Caixa Branca (Voal + Linóleo Branco) na Caixa Preta  |  ${state.roomWidth.toFixed(1)} × ${state.roomDepth.toFixed(1)} × ${state.roomHeight.toFixed(1)} m  •  Armário Único (Corte ${state.cutAngleDeg}°)`,
         75, 80
       );
 
-      // Piso Linóleo
-      ctx.fillStyle = '#fafafa';
+      // Piso Linóleo Branco Liso
+      ctx.fillStyle = '#fcfcfd';
       ctx.fillRect(originX, originY, drawW, drawH);
 
-      // Grade 1x1m
+      // Grade 1x1m (somente se ativada)
       if (state.showGrid) {
         ctx.save();
         ctx.strokeStyle = '#e4e4e7';
@@ -1435,7 +1430,7 @@
         ctx.restore();
       }
 
-      // ARMÁRIO ÚNICO — PARTE SUPERIOR (Apoiada no corte diagonal ou alinhada)
+      // ARMÁRIO ÚNICO — PARTE SUPERIOR
       {
         const wx = toPxX(upperHalf.x), wy = toPxY(upperHalf.z);
         const wd = WARDROBE.D * pxPerMeter;
@@ -1449,23 +1444,19 @@
           const xB = cut.proj.xB * pxPerMeter;
           const xR = cut.proj.xR * pxPerMeter;
 
-          // Sombra de projeção da peça inclinada
           ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
           ctx.fillRect(xL + 4, -wd / 2 + 4, xR - xL, wd);
 
-          // Corpo principal (portas inclinadas para baixo-direita)
           ctx.fillStyle = '#d39757';
           ctx.strokeStyle = '#3b2410';
           ctx.lineWidth = 2.4;
           ctx.fillRect(xL, -wd / 2, xR - xL, wd);
           ctx.strokeRect(xL, -wd / 2, xR - xL, wd);
 
-          // Face do Topo (cornija inclinada entre xL e xT)
           ctx.fillStyle = '#b47438';
           ctx.fillRect(xL, -wd / 2, xT - xL, wd);
           ctx.strokeRect(xL, -wd / 2, xT - xL, wd);
 
-          // Linha tracejada da base do corte no chão (xB)
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 2;
           ctx.setLineDash([4, 3]);
@@ -1475,12 +1466,10 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Fecho duplo central na frente (+Z)
           const midDoorX = (xT + xR) * 0.45;
           ctx.fillStyle = '#3b2410';
           ctx.fillRect(midDoorX - 5, wd / 2 - 5, 10, 7);
 
-          // Esferas nos 4 cantos frontais
           for (const sx of [xL, xT, xB, xR]) {
             ctx.fillStyle = '#8b4e1e';
             ctx.beginPath();
@@ -1518,23 +1507,19 @@
         const xBL = cut.lowProj.xBL * pxPerMeter;
         const xCL = cut.lowProj.xCL * pxPerMeter;
 
-        // Sombra de projeção da peça menor enterrada
         ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
         ctx.fillRect(xBR + 3, -wd / 2 + 3, xCL - xBR, wd);
 
-        // Corpo principal (portas inclinadas para o corte no piso)
         ctx.fillStyle = '#c78849';
         ctx.strokeStyle = '#3b2410';
         ctx.lineWidth = 2.2;
         ctx.fillRect(xBR, -wd / 2, xCL - xBR, wd);
         ctx.strokeRect(xBR, -wd / 2, xCL - xBR, wd);
 
-        // Face da base virada para cima (entre xBR e xBL)
         ctx.fillStyle = '#a46831';
         ctx.fillRect(xBR, -wd / 2, xBL - xBR, wd);
         ctx.strokeRect(xBR, -wd / 2, xBL - xBR, wd);
 
-        // Linha tracejada da ponta do corte no piso (xCR)
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.8;
         ctx.setLineDash([4, 3]);
@@ -1544,7 +1529,6 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Esferas nos cantos frontais
         for (const sx of [xCR, xBR, xBL, xCL]) {
           ctx.fillStyle = '#7a4218';
           ctx.beginPath();
@@ -1648,9 +1632,9 @@
       ctx.stroke();
       ctx.fillStyle = '#222'; ctx.fillText('Cortina de Voal Branco (Perímetro interno)', col1X + 34, legY + 98);
 
-      ctx.fillStyle = '#fafafa'; ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1;
+      ctx.fillStyle = '#fcfcfd'; ctx.strokeStyle = '#bbb'; ctx.lineWidth = 1;
       ctx.fillRect(col1X, legY + 116, 24, 16); ctx.strokeRect(col1X, legY + 116, 24, 16);
-      ctx.fillStyle = '#222'; ctx.fillText('Piso em Linóleo Branco', col1X + 34, legY + 129);
+      ctx.fillStyle = '#222'; ctx.fillText('Piso em Linóleo Branco (Liso)', col1X + 34, legY + 129);
 
       ctx.fillStyle = '#d39757'; ctx.strokeStyle = '#3b2410'; ctx.lineWidth = 1.5;
       ctx.fillRect(col2X, legY + 50, 24, 16); ctx.strokeRect(col2X, legY + 50, 24, 16);
@@ -1688,7 +1672,7 @@
     // TEXTURAS PROCEDURAIS & MOTOR 3D
     // =========================================================
     let scene, camera, renderer, controls, rootGroup, lightsGroup;
-    let texWood, texWoodBump, texCutWood, texFloor;
+    let texWood, texWoodBump, texCutWood, texFloor, texFloorRough;
     const threeAvailable = typeof THREE !== 'undefined';
 
     function buildProceduralTextures() {
@@ -1705,7 +1689,6 @@
         gW.fillStyle = Math.random() > 0.5 ? 'rgba(65, 32, 10, 0.14)' : 'rgba(225, 175, 120, 0.10)';
         gW.fillRect(0, y, 512, h);
       }
-      // Frisos horizontais de tábuas
       for (let p = 64; p < 512; p += 64) {
         gW.fillStyle = 'rgba(42, 20, 6, 0.42)';
         gW.fillRect(0, p - 2, 512, 3);
@@ -1738,24 +1721,31 @@
       texCutWood.wrapT = THREE.RepeatWrapping;
       texCutWood.encoding = THREE.sRGBEncoding;
 
-      // 3. Linóleo branco teatral sutil
+      // 3. PISO EM LINÓLEO BRANCO LISO (sem linhas, sem emendas, sem quadriculado)
       const cF = document.createElement('canvas');
-      cF.width = 512; cF.height = 512;
+      cF.width = 256; cF.height = 256;
       const gF = cF.getContext('2d');
-      gF.fillStyle = '#f4f4f6';
-      gF.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 600; i++) {
-        gF.fillStyle = Math.random() > 0.5 ? 'rgba(0,0,0,0.015)' : 'rgba(255,255,255,0.22)';
-        gF.fillRect(Math.random() * 512, Math.random() * 512, 8 + Math.random() * 18, 2);
+      gF.fillStyle = '#fdfdfe';
+      gF.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 450; i++) {
+        gF.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.4)' : 'rgba(240,242,246,0.18)';
+        gF.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
       }
-      gF.strokeStyle = 'rgba(0,0,0,0.03)';
-      gF.lineWidth = 2;
-      gF.beginPath(); gF.moveTo(0, 256); gF.lineTo(512, 256); gF.stroke();
       texFloor = new THREE.CanvasTexture(cF);
       texFloor.wrapS = THREE.RepeatWrapping;
       texFloor.wrapT = THREE.RepeatWrapping;
-      texFloor.repeat.set(4, 5);
+      texFloor.repeat.set(3, 3);
       texFloor.encoding = THREE.sRGBEncoding;
+
+      // Rugosidade uniforme acetinada-fosca típica de linóleo cênico
+      const cFR = document.createElement('canvas');
+      cFR.width = 256; cFR.height = 256;
+      const gFR = cFR.getContext('2d');
+      gFR.fillStyle = '#a8a8a8';
+      gFR.fillRect(0, 0, 256, 256);
+      texFloorRough = new THREE.CanvasTexture(cFR);
+      texFloorRough.wrapS = THREE.RepeatWrapping;
+      texFloorRough.wrapT = THREE.RepeatWrapping;
     }
 
     function init3D() {
@@ -1769,7 +1759,7 @@
       const wrap = document.getElementById('canvas3d-wrap');
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x070709);
-      scene.fog = new THREE.FogExp2(0x070709, 0.015);
+      scene.fog = new THREE.FogExp2(0x070709, 0.014);
 
       camera = new THREE.PerspectiveCamera(46, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
       camera.position.set(0, 9.8, 12.8);
@@ -1781,7 +1771,7 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputEncoding = THREE.sRGBEncoding;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
+      renderer.toneMappingExposure = 1.12;
       wrap.appendChild(renderer.domElement);
 
       controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -1819,8 +1809,8 @@
       const { upperHalf, lowerHalf, goo } = getLayoutPositions();
 
       if (state.lightMode === 'tech') {
-        const hemi = new THREE.HemisphereLight(0xffffff, 0x33333b, 0.85);
-        const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x3b3b42, 0.92);
+        const dir = new THREE.DirectionalLight(0xffffff, 0.95);
         dir.position.set(4, Ht + 5, 5);
         dir.castShadow = true;
         dir.shadow.mapSize.set(2048, 2048);
@@ -1829,15 +1819,14 @@
         dir.shadow.camera.top = 9; dir.shadow.camera.bottom = -9;
         lightsGroup.add(hemi, dir);
       } else if (state.lightMode === 'gh') {
-        const hemi = new THREE.HemisphereLight(0xdce6f5, 0x1b191d, 0.42);
+        const hemi = new THREE.HemisphereLight(0xe6eef9, 0x222026, 0.54);
 
-        const spotMain = new THREE.SpotLight(0xfff9ee, 2.2, 26, Math.PI / 2.5, 0.42, 1.0);
-        spotMain.position.set(0, Ht + 1.2, 0.5);
+        const spotMain = new THREE.SpotLight(0xfffaf2, 2.35, 28, Math.PI / 2.3, 0.45, 0.95);
+        spotMain.position.set(0, Ht + 1.4, 0.5);
         spotMain.castShadow = true;
         spotMain.shadow.mapSize.set(2048, 2048);
         spotMain.shadow.bias = -0.0004;
 
-        // Luz quente destacando os cantos do armário cortado
         const spotW1 = new THREE.SpotLight(0xffdfb8, 1.35, 12, Math.PI / 4, 0.55, 1.2);
         spotW1.position.set(upperHalf.x * 0.65, Ht - 0.3, upperHalf.z * 0.65);
         spotW1.target.position.set(upperHalf.x, 0.5, upperHalf.z);
@@ -1851,12 +1840,12 @@
         const doorGlow = new THREE.PointLight(0xffffff, 0.9, 9);
         doorGlow.position.set(-state.roomWidth / 2 - 0.35, 1.5, state.roomDepth / 2 - 0.95);
 
-        const rim = new THREE.DirectionalLight(0x9bb8ff, 0.36);
+        const rim = new THREE.DirectionalLight(0xaac4ff, 0.4);
         rim.position.set(-6, 5, -6);
 
         lightsGroup.add(hemi, spotMain, doorGlow, rim);
       } else {
-        const hemi = new THREE.HemisphereLight(0x9cb0ca, 0x101014, 0.25);
+        const hemi = new THREE.HemisphereLight(0xa4b8d0, 0x141418, 0.32);
         const key1 = new THREE.SpotLight(0xfff6e8, 2.6, 22, Math.PI / 4.2, 0.22, 1.0);
         key1.position.set(3.0, Ht + 0.2, -2.8);
         key1.castShadow = true;
@@ -1866,7 +1855,7 @@
         const key2 = new THREE.SpotLight(0xbcd8ff, 1.55, 20, Math.PI / 3.2, 0.35, 1.0);
         key2.position.set(-3.4, Ht - 0.4, 2.8);
 
-        const gooSpot = new THREE.SpotLight(0xffffff, 1.1, 10, Math.PI / 5, 0.5, 1.2);
+        const gooSpot = new THREE.SpotLight(0xffffff, 1.15, 10, Math.PI / 5, 0.5, 1.2);
         gooSpot.position.set(goo.x - 0.8, Ht - 0.5, goo.z - 0.8);
         gooSpot.target.position.set(goo.x, 0, goo.z);
         lightsGroup.add(hemi, key1, key2, gooSpot, gooSpot.target);
@@ -1880,7 +1869,11 @@
       for (let z = -hd; z <= hd + 0.001; z += 1) pts.push(-hw, 0.004, z, hw, 0.004, z);
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-      return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xd0d0d8 }));
+      return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
+        color: 0xd6d6de,
+        transparent: true,
+        opacity: 0.45
+      }));
     }
 
     function createVoileCurtain(width, height) {
@@ -1919,7 +1912,7 @@
       return mesh;
     }
 
-    // Helper: faixa de borda ao longo do corte diagonal (mostra madeira crua cortada)
+    // Helper: faixa de borda ao longo do corte diagonal
     function createDiagonalCutEdge(x0, x1, zStart, depthZ, cut, thickness, mat, isUpper) {
       const y0 = yCutAt(x0, cut);
       const y1 = yCutAt(x1, cut);
@@ -1984,7 +1977,7 @@
       const yMaxLeft = isUpper ? H - wallT : cut.yL;
       const yMaxRight = isUpper ? H - wallT : cut.yR;
 
-      // 1. PAINEL TRASEIRO (Back panel)
+      // 1. PAINEL TRASEIRO
       inner.add(createXYExtrude(
         [[xL, yMinLeft], [xR, yMinRight], [xR, yMaxRight], [xL, yMaxLeft]],
         backT,
@@ -2037,7 +2030,6 @@
       const doorCut = createDiagonalCutEdge(xL + wallT, xR - wallT, zDoor, doorT + 0.002, cut, 0.014, cutMat, isUpper);
       if (doorCut) inner.add(doorCut);
 
-      // Moldura em relevo ao redor da face frontal (como na foto de argila)
       const moldD = 0.022;
       const zMold = D / 2 - 0.004;
       const moldW = 0.044;
@@ -2051,11 +2043,9 @@
         moldD, zMold, trimMat
       ));
 
-      // Moldura diagonal ao longo do corte na frente
       const diagMold = createDiagonalCutEdge(xL, xR, zMold, moldD, cut, 0.038, trimMat, isUpper);
       if (diagMold) inner.add(diagMold);
 
-      // Moldura vertical central entre as duas portas
       {
         const yC = yCutAt(0, cut);
         const y0 = isUpper ? yC : baseH;
@@ -2064,7 +2054,6 @@
       }
 
       if (isUpper) {
-        // 5A. CORNIJA / TOPO EM DEGRAUS (como na foto)
         const topMain = new THREE.Mesh(new THREE.BoxGeometry(W + 0.05, wallT, D + 0.04), trimMat);
         topMain.position.set(0, H - wallT / 2, 0.01);
         topMain.castShadow = true; topMain.receiveShadow = true;
@@ -2080,7 +2069,6 @@
           moldD, zMold, trimMat
         ));
 
-        // Faixa intermediária + FECHO DUPLO CENTRAL (da foto)
         const yMidCenter = yCutAt(0, cut) + (H - yCutAt(0, cut)) * 0.40;
         const tMidCut = ((yMidCenter - 0.014) - cut.yL) / (cut.yR - cut.yL);
         const xRailStart = Math.max(xL + 0.04, xL + tMidCut * W + 0.02);
@@ -2102,7 +2090,6 @@
         latchGrp.add(pLeft, pRight, pin);
         inner.add(latchGrp);
 
-        // 4 Esferas nos cantos frontais
         const sphGeo = new THREE.SphereGeometry(0.034, 14, 12);
         const cornerPts = [
           [xL + 0.012, H - wallT * 0.4, zMold + moldD * 0.6],
@@ -2123,13 +2110,11 @@
           inner.add(sh);
         }
       } else {
-        // 5B. PARTE INFERIOR (Menor, com base em relevo, molduras e esferas nos cantos)
         const baseMesh = new THREE.Mesh(new THREE.BoxGeometry(W + 0.05, baseH, D + 0.04), trimMat);
         baseMesh.position.set(0, baseH / 2, 0.01);
         baseMesh.castShadow = true; baseMesh.receiveShadow = true;
         inner.add(baseMesh);
 
-        // Degrau de rodapé sutil para reforçar o aspecto de ponta-cabeça
         const plinth = new THREE.Mesh(new THREE.BoxGeometry(W + 0.09, 0.038, D + 0.07), trimMat);
         plinth.position.set(0, 0.019, 0.018);
         plinth.castShadow = true; plinth.receiveShadow = true;
@@ -2140,7 +2125,6 @@
           moldD, zMold, trimMat
         ));
 
-        // 4 Esferas nos cantos frontais
         const sphGeo = new THREE.SphereGeometry(0.032, 14, 12);
         const lowCorners = [
           [xL + 0.012, baseH + 0.016, zMold + moldD * 0.6],
@@ -2155,7 +2139,6 @@
           inner.add(sph);
         }
 
-        // Prateleira interna baixa (caso vista por baixo)
         const shelfDepth = D - backT - doorT - 0.02;
         const zShelf = -D / 2 + backT + 0.01;
         const sy = 0.42, th = 0.026;
@@ -2181,7 +2164,6 @@
       } else if (isUpper && state.upperPosture === 'upright') {
         inner.position.set(0, -cut.yR + 0.02, 0);
       } else if (!isUpper) {
-        // Parte inferior: bem menor, de ponta-cabeça, apoiada no corte diagonal como se estivesse enterrada no chão
         inner.rotation.z = cut.lowRotZ;
         inner.position.set(cut.lowXShift, cut.lowYShift, 0);
       }
@@ -2222,7 +2204,6 @@
       const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.02, bevelSegments: 3 });
       geo.rotateX(-Math.PI / 2);
 
-      // Cor levemente amarelada com brilho úmido
       const puddle = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xefe199, roughness: 0.11, metalness: 0.04 }));
       puddle.position.y = 0.005; puddle.receiveShadow = true; grp.add(puddle);
 
@@ -2239,9 +2220,17 @@
       const { HW, HD, cut, door, upperHalf, lowerHalf, goo } = getLayoutPositions();
       const W = state.roomWidth, D = state.roomDepth, Ht = state.roomHeight;
 
+      // Piso em linóleo branco liso e contínuo
       const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(W, D),
-        new THREE.MeshStandardMaterial({ map: texFloor, color: 0xf6f6f8, roughness: 0.45, metalness: 0.02 })
+        new THREE.MeshStandardMaterial({
+          map: texFloor,
+          roughnessMap: texFloorRough,
+          roughness: 0.46,
+          metalness: 0.02,
+          color: 0xffffff,
+          emissive: 0x222226
+        })
       );
       floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
       rootGroup.add(floor);
